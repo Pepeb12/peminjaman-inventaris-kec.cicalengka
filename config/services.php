@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'fonnte' => [
+        'token' => env('FONNTE_TOKEN'),
+        'admin_wa' => env('ADMIN_WA', '6289512336537'),
+    ],
+
 ];

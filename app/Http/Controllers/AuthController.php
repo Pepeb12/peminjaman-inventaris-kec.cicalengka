@@ -8,6 +8,8 @@ use App\Models\Peminjam;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 class AuthController extends Controller
 {
@@ -43,15 +45,15 @@ class AuthController extends Controller
                 Auth::logout();
                 $request->session()->invalidate();
                 $request->session()->regenerateToken();
-                
+
                 if ($status === 'Ditolak') {
                     return back()->withErrors(['email' => 'Akun Anda telah ditolak oleh admin'])->onlyInput('email');
                 }
-                
+
                 if ($status === 'Nonaktif') {
                     return back()->withErrors(['email' => 'Akun Anda dinonaktifkan'])->onlyInput('email');
                 }
-                
+
                 return back()->withErrors(['email' => 'Akun Anda belum disetujui oleh Umum Kepegawaian, harap tunggu proses verifikasi'])->onlyInput('email');
             }
 
@@ -62,7 +64,7 @@ class AuthController extends Controller
             if ($user->role === 'umpeg') {
                 return redirect()->route('umpeg.dashboard');
             }
-            
+
             return redirect()->route('peminjam.dashboard');
         }
 
@@ -77,7 +79,7 @@ class AuthController extends Controller
     public function register(Request $request)
     {
         // Cek jika NIK dan No WA sama sudah terdaftar
-        $existing = \App\Models\Peminjam::where('nik', $request->nik)
+        $existing = Peminjam::where('nik', $request->nik)
             ->where('kontak_penanggung_jawab', $request->kontak_penanggung_jawab)
             ->first();
 
@@ -130,12 +132,12 @@ class AuthController extends Controller
             // Generate Kode Peminjam: PMJ-[TH]-[NNN]
             $tahun = date('y');
             $prefix = "PMJ-{$tahun}-";
-            
+
             $lastPeminjam = Peminjam::where('kode_peminjam', 'LIKE', "{$prefix}%")
                 ->lockForUpdate() // Mencegah race condition
                 ->orderBy('kode_peminjam', 'desc')
                 ->first();
-                
+
             if ($lastPeminjam && $lastPeminjam->kode_peminjam) {
                 $lastUrutan = (int) substr($lastPeminjam->kode_peminjam, -3);
                 $newUrutan = str_pad($lastUrutan + 1, 3, '0', STR_PAD_LEFT);
@@ -166,7 +168,76 @@ class AuthController extends Controller
             return ['user' => $user, 'peminjam' => $peminjam];
         });
 
+        // Kirim pemberitahuan WhatsApp otomatis ke Admin
+        $this->notifyAdminWhatsapp($data['user'], $data['peminjam']);
+
         return redirect()->route('login')->with('success', 'Akun anda sudah di daftarkan dan menunggu persetujuan pihak kecamatan');
+    }
+
+    /**
+     * Mengirim notifikasi WhatsApp otomatis ke Admin saat ada peminjam baru mendaftar.
+     */
+    private function notifyAdminWhatsapp(User $user, Peminjam $peminjam): void
+    {
+        $token = config('services.fonnte.token');
+        $adminWa = preg_replace('/[^0-9]/', '', (string) config('services.fonnte.admin_wa'));
+
+        if (str_starts_with($adminWa, '0')) {
+            $adminWa = '62' . substr($adminWa, 1);
+        }
+
+        if (empty($token) || empty($adminWa)) {
+            Log::warning('Notifikasi WA admin dilewati: FONNTE_TOKEN atau ADMIN_WA belum diatur di file .env.');
+            return;
+        }
+
+        $instansi = $peminjam->nama_instansi ?: '-';
+        $linkVerifikasi = route('umpeg.peminjam.index');
+
+        $message = "*NOTIFIKASI PENDAFTARAN PEMINJAM BARU*\n"
+            . "Sistem Peminjaman Inventaris Kecamatan Cicalengka\n\n"
+            . "Ada akun peminjam baru yang mendaftar dan *perlu diverifikasi* oleh Admin:\n"
+            . "• *Kode Peminjam:* {$peminjam->kode_peminjam}\n"
+            . "• *Nama Lengkap:* {$user->name}\n"
+            . "• *NIK:* {$peminjam->nik}\n"
+            . "• *Kategori:* {$peminjam->jenis_peminjam}\n"
+            . "• *Instansi:* {$instansi}\n"
+            . "• *No. WhatsApp:* {$peminjam->kontak_penanggung_jawab}\n"
+            . "• *Email:* {$user->email}\n"
+            . "• *Waktu Daftar:* " . now()->format('d-m-Y H:i') . " WIB\n\n"
+            . "Silakan login ke dashboard Admin untuk memeriksa KTP dan melakukan verifikasi:\n"
+            . $linkVerifikasi;
+
+        try {
+            $http = Http::timeout(15)->withHeaders([
+                'Authorization' => $token,
+            ]);
+
+            // Hindari gagal SSL cURL saat pengujian di server lokal (Laragon/XAMPP)
+            if (app()->environment('local')) {
+                $http = $http->withoutVerifying();
+            }
+
+            $response = $http->post('https://api.fonnte.com/send', [
+                'target' => $adminWa,
+                'message' => $message,
+                'countryCode' => '62',
+            ]);
+
+            if ($response->failed() || $response->json('status') === false) {
+                Log::warning('Gagal mengirim notifikasi WA admin via Fonnte.', [
+                    'status' => $response->status(),
+                    'body' => $response->json() ?? $response->body(),
+                ]);
+            } else {
+                Log::info('Notifikasi WA pendaftaran peminjam baru berhasil dikirim ke admin.', [
+                    'kode_peminjam' => $peminjam->kode_peminjam,
+                    'admin_wa' => $adminWa,
+                ]);
+            }
+        } catch (\Throwable $e) {
+            Log::warning('Error saat menghubungi Fonnte API untuk notifikasi admin: ' . $e->getMessage());
+        }
     }
 
     public function logout(Request $request)

@@ -86,10 +86,10 @@ Route::middleware('auth')->group(function () {
         Route::get('/riwayat', [RiwayatController::class, 'index'])->name('riwayat.index');
         Route::get('/riwayat/{id}', [RiwayatController::class, 'show'])->name('riwayat.show');
         Route::get('/riwayat/{id}/cetak', [RiwayatController::class, 'cetakBukti'])->name('riwayat.cetak');
+        Route::post('/riwayat/{id}/batal', [RiwayatController::class, 'batal'])->name('riwayat.batal');
 
         Route::get('/profil', [ProfilController::class, 'index'])->name('profil.index');
         Route::post('/profil/update', [ProfilController::class, 'update'])->name('profil.update');
         Route::post('/profil/password', [ProfilController::class, 'updatePassword'])->name('profil.password');
     });
 });
-

@@ -251,7 +251,7 @@
                 </div>
 
                 <div class="mb-4">
-                    <label class="block text-slate-700 text-sm font-bold mb-1.5 tracking-wide">Jenis Peminjam</label>
+                    <label class="block text-slate-700 text-sm font-bold mb-1.5 tracking-wide">Kategori Peminjam</label>
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
                             <svg class="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
