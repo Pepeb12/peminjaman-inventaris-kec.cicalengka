@@ -21,24 +21,34 @@ class ProfilController extends Controller
 
     public function update(Request $request)
     {
-        $request->validate([
-            'name' => 'required|string|max:255|regex:/^[a-zA-Z\s]+$/',
-            'nama_instansi' => 'required|string|max:255',
-            'jenis_peminjam' => 'required|string|max:100',
+        $user = Auth::user();
+
+        $rules = [
+            'name' => 'nullable|string|max:255',
+            'nama_instansi' => 'nullable|string|max:255',
+            'jenis_peminjam' => 'nullable|string|max:100',
             'kontak_penanggung_jawab' => 'required|string|max:20',
             'alamat' => 'nullable|string',
-            'foto_profil' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
-        ], [
-            'name.regex' => 'Nama hanya boleh berisi huruf dan spasi.',
-            'foto_profil.required' => 'Upload foto profil bersifat wajib.',
+        ];
+
+        // Foto profil hanya wajib diunggah jika peminjam belum memiliki foto profil
+        if (empty($user->foto_profil)) {
+            $rules['foto_profil'] = 'required|image|mimes:jpeg,png,jpg,gif|max:2048';
+        } else {
+            $rules['foto_profil'] = 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048';
+        }
+
+        $request->validate($rules, [
+            'kontak_penanggung_jawab.required' => 'Nomor WhatsApp wajib diisi.',
+            'foto_profil.required' => 'Upload foto profil bersifat wajib karena Anda belum memiliki foto profil.',
             'foto_profil.image' => 'Berkas harus berupa gambar.',
             'foto_profil.max' => 'Ukuran foto maksimal 2MB.'
         ]);
-
-        $user = Auth::user();
         
         // Update data user (Penanggung Jawab & Alamat)
-        $user->name = ucwords(strtolower($request->name));
+        if ($request->filled('name')) {
+            $user->name = ucwords(strtolower($request->name));
+        }
         if ($request->has('alamat')) {
             $user->alamat = $request->alamat;
         }
@@ -55,8 +65,8 @@ class ProfilController extends Controller
         // Update data profil peminjam
         if ($user->peminjam) {
             $user->peminjam->update([
-                'nama_instansi' => $request->nama_instansi,
-                'jenis_peminjam' => $request->jenis_peminjam,
+                'nama_instansi' => $request->nama_instansi ?? $user->peminjam->nama_instansi,
+                'jenis_peminjam' => $request->jenis_peminjam ?? $user->peminjam->jenis_peminjam,
                 'kontak_penanggung_jawab' => $request->kontak_penanggung_jawab,
             ]);
         }

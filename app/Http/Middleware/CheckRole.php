@@ -18,12 +18,20 @@ class CheckRole
     {
         // Cek apakah user sudah login
         if (!Auth::check()) {
-            return redirect()->route('login')->with('error', 'Sesi Anda telah berakhir. Silakan login kembali.');
+            return redirect()->route('login');
         }
 
         // Cek apakah user memiliki role yang sesuai dengan rute
         if (!in_array(Auth::user()->role, $roles)) {
-            // Jika role tidak sesuai, tolak akses (Error 403 Forbidden)
+            // Jika role tidak sesuai, alihkan ke dashboard role masing-masing secara aman
+            if (Auth::user()->role === 'umpeg') {
+                return redirect()->route('umpeg.dashboard');
+            }
+
+            if (Auth::user()->role === 'peminjam') {
+                return redirect()->route('peminjam.dashboard');
+            }
+
             abort(403, 'Anda tidak memiliki akses ke halaman ini.');
         }
 

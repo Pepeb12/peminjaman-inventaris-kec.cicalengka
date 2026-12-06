@@ -13,7 +13,18 @@ class AuthController extends Controller
 {
     public function showLogin()
     {
-        return view('auth.login');
+        if (Auth::check()) {
+            if (Auth::user()->role === 'umpeg') {
+                return redirect()->route('umpeg.dashboard');
+            }
+            return redirect()->route('peminjam.dashboard');
+        }
+
+        return response()
+            ->view('auth.login')
+            ->header('Cache-Control', 'no-cache, no-store, max-age=0, must-revalidate')
+            ->header('Pragma', 'no-cache')
+            ->header('Expires', 'Sat, 01 Jan 2000 00:00:00 GMT');
     }
 
     public function login(Request $request)
@@ -45,13 +56,14 @@ class AuthController extends Controller
             }
 
             $request->session()->regenerate();
+            $request->session()->forget('url.intended');
 
-            // Cek role dan arahkan ke dashboard yang sesuai
+            // Cek role dan arahkan langsung ke dashboard yang sesuai
             if ($user->role === 'umpeg') {
-                return redirect()->intended('/umpeg/dashboard');
+                return redirect()->route('umpeg.dashboard');
             }
             
-            return redirect()->intended('/peminjam/dashboard');
+            return redirect()->route('peminjam.dashboard');
         }
 
         return back()->withErrors(['email' => 'Email atau password salah'])->onlyInput('email');

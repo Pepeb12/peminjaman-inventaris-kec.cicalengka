@@ -39,6 +39,10 @@ return Application::configure(basePath: dirname(__DIR__))
                     ], 419);
                 }
 
+                if ($request->is('login')) {
+                    return redirect()->route('login');
+                }
+
                 return redirect()->route('login')->with('error', 'Sesi Anda telah berakhir. Silakan login kembali.');
             }
         });
@@ -53,6 +57,10 @@ return Application::configure(basePath: dirname(__DIR__))
                     'message' => 'Sesi Anda telah berakhir. Silakan login kembali.',
                     'redirect' => route('login'),
                 ], 419);
+            }
+
+            if ($request->is('login')) {
+                return redirect()->route('login');
             }
 
             return redirect()->route('login')->with('error', 'Sesi Anda telah berakhir. Silakan login kembali.');

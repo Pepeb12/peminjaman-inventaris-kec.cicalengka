@@ -56,7 +56,7 @@
         <aside id="sidebar"
             class="absolute md:relative z-50 w-64 md:w-72 h-full bg-[#1e3a8a] text-white flex flex-col transition-transform duration-300 transform -translate-x-full md:translate-x-0 shrink-0 overflow-hidden">
 
-            <div class="flex flex-col items-center justify-center py-8 border-b border-slate-200 relative">
+            <div class="flex flex-col items-center justify-center py-6 border-b border-white/15 relative">
                 <button onclick="toggleSidebar()"
                     class="absolute top-4 right-4 md:hidden text-white/50 hover:text-white transition-colors">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -76,11 +76,11 @@
                     CICALENGKA</span>
             </div>
 
-            <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-2">
-                @if(auth()->check() && auth()->user()->role === 'umpeg')
+            <nav class="flex-1 overflow-y-auto px-4 py-6 flex flex-col justify-evenly gap-3 min-h-0">
+@if(auth()->check() && auth()->user()->role === 'umpeg')
                     <!-- MENU ADMIN / UMPEG -->
                     <a href="{{ route('umpeg.dashboard') }}"
-                        class="flex items-center gap-3 px-4 py-3 {{ request()->routeIs('umpeg.dashboard') ? 'bg-white shadow-md font-bold text-[#1e3a8a] border border-slate-200' : 'text-blue-50 hover:bg-white hover:text-[#1e3a8a] font-medium' }} rounded-xl text-sm transition-all relative z-10">
+                        class="flex items-center gap-3 px-4 py-3.5 {{ request()->routeIs('umpeg.dashboard') ? 'bg-white shadow-md font-bold text-[#1e3a8a] border border-slate-200' : 'text-blue-50 hover:bg-white hover:text-[#1e3a8a] font-medium' }} rounded-xl text-sm transition-all relative z-10">
                         <svg class="w-5 h-5 {{ request()->routeIs('umpeg.dashboard') ? 'text-[#1e3a8a]' : 'opacity-80' }}"
                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -91,7 +91,7 @@
                     </a>
 
                     <a href="{{ route('umpeg.barang.index') }}"
-                        class="flex items-center gap-3 px-4 py-3 {{ request()->routeIs('umpeg.barang.*') ? 'bg-white shadow-md font-bold text-[#1e3a8a] border border-slate-200' : 'text-blue-50 hover:bg-white hover:text-[#1e3a8a] font-medium' }} rounded-xl text-sm transition-all relative z-10">
+                        class="flex items-center gap-3 px-4 py-3.5 {{ request()->routeIs('umpeg.barang.*') ? 'bg-white shadow-md font-bold text-[#1e3a8a] border border-slate-200' : 'text-blue-50 hover:bg-white hover:text-[#1e3a8a] font-medium' }} rounded-xl text-sm transition-all relative z-10">
                         <svg class="w-5 h-5 {{ request()->routeIs('umpeg.barang.*') ? 'text-[#1e3a8a]' : 'opacity-80' }}"
                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -102,7 +102,7 @@
                     </a>
 
                     <a href="{{ route('umpeg.peminjaman.index') }}"
-                        class="flex items-center justify-between px-4 py-3 {{ request()->routeIs('umpeg.peminjaman.*') ? 'bg-white shadow-md font-bold text-[#1e3a8a] border border-slate-200' : 'text-blue-50 hover:bg-white hover:text-[#1e3a8a] font-medium' }} rounded-xl text-sm transition-all relative z-10">
+                        class="flex items-center justify-between px-4 py-3.5 {{ request()->routeIs('umpeg.peminjaman.*') ? 'bg-white shadow-md font-bold text-[#1e3a8a] border border-slate-200' : 'text-blue-50 hover:bg-white hover:text-[#1e3a8a] font-medium' }} rounded-xl text-sm transition-all relative z-10">
                         <div class="flex items-center gap-3">
                             <svg class="w-5 h-5 {{ request()->routeIs('umpeg.peminjaman.*') ? 'text-[#1e3a8a]' : 'opacity-80' }}"
                                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -131,7 +131,7 @@
                     </a>
 
                     <a href="{{ route('umpeg.peminjam.index') }}"
-                        class="flex items-center justify-between px-4 py-3 {{ request()->routeIs('umpeg.peminjam.*') ? 'bg-white shadow-md font-bold text-[#1e3a8a] border border-slate-200' : 'text-blue-50 hover:bg-white hover:text-[#1e3a8a] font-medium' }} rounded-xl text-sm transition-all relative z-10">
+                        class="flex items-center justify-between px-4 py-3.5 {{ request()->routeIs('umpeg.peminjam.*') ? 'bg-white shadow-md font-bold text-[#1e3a8a] border border-slate-200' : 'text-blue-50 hover:bg-white hover:text-[#1e3a8a] font-medium' }} rounded-xl text-sm transition-all relative z-10">
                         <div class="flex items-center gap-3">
                             <svg class="w-5 h-5 {{ request()->routeIs('umpeg.peminjam.*') ? 'text-[#1e3a8a]' : 'opacity-80' }}"
                                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -152,7 +152,7 @@
                     </a>
 
                     <a href="{{ route('umpeg.laporan.index') }}"
-                        class="flex items-center gap-3 px-4 py-3 {{ request()->routeIs('umpeg.laporan.*') ? 'bg-white shadow-md font-bold text-[#1e3a8a] border border-slate-200' : 'text-blue-50 hover:bg-white hover:text-[#1e3a8a] font-medium' }} rounded-xl text-sm transition-all relative z-10">
+                        class="flex items-center gap-3 px-4 py-3.5 {{ request()->routeIs('umpeg.laporan.*') ? 'bg-white shadow-md font-bold text-[#1e3a8a] border border-slate-200' : 'text-blue-50 hover:bg-white hover:text-[#1e3a8a] font-medium' }} rounded-xl text-sm transition-all relative z-10">
                         <svg class="w-5 h-5 {{ request()->routeIs('umpeg.laporan.*') ? 'text-[#1e3a8a]' : 'opacity-80' }}"
                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -166,7 +166,7 @@
                 @elseif(auth()->check() && auth()->user()->role === 'peminjam')
                     <!-- MENU PEMINJAM -->
                     <a href="{{ route('peminjam.dashboard') }}"
-                        class="flex items-center gap-3 px-4 py-3 {{ request()->routeIs('peminjam.dashboard') ? 'bg-white shadow-md font-bold text-[#1e3a8a] border border-slate-200' : 'text-blue-50 hover:bg-white hover:text-[#1e3a8a] font-medium' }} rounded-xl text-sm transition-all relative z-10">
+                        class="flex items-center gap-3 px-4 py-3.5 {{ request()->routeIs('peminjam.dashboard') ? 'bg-white shadow-md font-bold text-[#1e3a8a] border border-slate-200' : 'text-blue-50 hover:bg-white hover:text-[#1e3a8a] font-medium' }} rounded-xl text-sm transition-all relative z-10">
                         <svg class="w-5 h-5 {{ request()->routeIs('peminjam.dashboard') ? 'text-[#1e3a8a]' : 'opacity-80' }}"
                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -177,7 +177,7 @@
                     </a>
 
                     <a href="{{ route('peminjam.katalog.index') }}"
-                        class="flex items-center gap-3 px-4 py-3 {{ request()->routeIs('peminjam.katalog.*') ? 'bg-white shadow-md font-bold text-[#1e3a8a] border border-slate-200' : 'text-blue-50 hover:bg-white hover:text-[#1e3a8a] font-medium' }} rounded-xl text-sm transition-all relative z-10">
+                        class="flex items-center gap-3 px-4 py-3.5 {{ request()->routeIs('peminjam.katalog.*') ? 'bg-white shadow-md font-bold text-[#1e3a8a] border border-slate-200' : 'text-blue-50 hover:bg-white hover:text-[#1e3a8a] font-medium' }} rounded-xl text-sm transition-all relative z-10">
                         <svg class="w-5 h-5 {{ request()->routeIs('peminjam.katalog.*') ? 'text-[#1e3a8a]' : 'opacity-80' }}"
                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -188,7 +188,7 @@
                     </a>
 
                     <a href="{{ route('peminjam.pengajuan.create') }}"
-                        class="flex items-center gap-3 px-4 py-3 {{ request()->routeIs('peminjam.pengajuan.*') ? 'bg-white shadow-md font-bold text-[#1e3a8a] border border-slate-200' : 'text-blue-50 hover:bg-white hover:text-[#1e3a8a] font-medium' }} rounded-xl text-sm transition-all relative z-10">
+                        class="flex items-center gap-3 px-4 py-3.5 {{ request()->routeIs('peminjam.pengajuan.*') ? 'bg-white shadow-md font-bold text-[#1e3a8a] border border-slate-200' : 'text-blue-50 hover:bg-white hover:text-[#1e3a8a] font-medium' }} rounded-xl text-sm transition-all relative z-10">
                         <svg class="w-5 h-5 {{ request()->routeIs('peminjam.pengajuan.*') ? 'text-[#1e3a8a]' : 'opacity-80' }}"
                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
@@ -197,7 +197,7 @@
                     </a>
 
                     <a href="{{ route('peminjam.riwayat.index') }}"
-                        class="flex items-center justify-between px-4 py-3 {{ request()->routeIs('peminjam.riwayat.*') ? 'bg-white shadow-md font-bold text-[#1e3a8a] border border-slate-200' : 'text-blue-50 hover:bg-white hover:text-[#1e3a8a] font-medium' }} rounded-xl text-sm transition-all relative z-10">
+                        class="flex items-center justify-between px-4 py-3.5 {{ request()->routeIs('peminjam.riwayat.*') ? 'bg-white shadow-md font-bold text-[#1e3a8a] border border-slate-200' : 'text-blue-50 hover:bg-white hover:text-[#1e3a8a] font-medium' }} rounded-xl text-sm transition-all relative z-10">
                         <div class="flex items-center gap-3">
                             <svg class="w-5 h-5 {{ request()->routeIs('peminjam.riwayat.*') ? 'text-[#1e3a8a]' : 'opacity-80' }}"
                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -225,7 +225,7 @@
                     </a>
 
                     <a href="{{ route('peminjam.profil.index') }}"
-                        class="flex items-center gap-3 px-4 py-3 {{ request()->routeIs('peminjam.profil.*') ? 'bg-white shadow-md font-bold text-[#1e3a8a] border border-slate-200' : 'text-blue-50 hover:bg-white hover:text-[#1e3a8a] font-medium' }} rounded-xl text-sm transition-all relative z-10">
+                        class="flex items-center gap-3 px-4 py-3.5 {{ request()->routeIs('peminjam.profil.*') ? 'bg-white shadow-md font-bold text-[#1e3a8a] border border-slate-200' : 'text-blue-50 hover:bg-white hover:text-[#1e3a8a] font-medium' }} rounded-xl text-sm transition-all relative z-10">
                         <svg class="w-5 h-5 {{ request()->routeIs('peminjam.profil.*') ? 'text-[#1e3a8a]' : 'opacity-80' }}"
                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -236,7 +236,7 @@
                 @endif
             </nav>
 
-            <div class="p-4 border-t border-slate-200 text-center bg-black/20 relative z-10">
+            <div class="p-3.5 border-t border-white/15 text-center bg-black/20 shrink-0 relative z-10">
                 <p class="text-[10px] text-blue-200 font-bold uppercase tracking-widest opacity-80">Developed By</p>
                 <p class="text-xs font-bold text-white mt-0.5">Febrian Iradatul Rahman</p>
             </div>

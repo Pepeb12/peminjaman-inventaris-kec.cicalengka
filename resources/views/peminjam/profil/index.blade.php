@@ -14,7 +14,16 @@
  </div>
  
  <div class="p-5 flex-1">
- @if(session('success'))
+   @if(isset($errors) && $errors->any())
+  <div class="bg-rose-50 text-rose-600 px-4 py-3 rounded-xl mb-4 text-xs font-medium border border-rose-100">
+      <ul class="list-disc pl-5 space-y-1">
+          @foreach($errors->all() as $error)
+              <li>{{ $error }}</li>
+          @endforeach
+      </ul>
+  </div>
+  @endif
+  @if(session('success'))
  <div class="bg-emerald-50 text-emerald-600 px-4 py-3 rounded-xl mb-4 text-sm font-medium border border-emerald-100 flex items-center gap-2">
  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
  {{ session('success') }}
@@ -25,7 +34,7 @@
  @csrf
  <div class="space-y-3">
  <div class="mb-4 flex flex-col items-center sm:items-start gap-4">
- <label class="block text-slate-700 text-[11px] font-bold uppercase tracking-wide mb-1">Foto Profil</label>
+ <label class="block text-slate-700 text-[11px] font-bold uppercase tracking-wide mb-1">Foto Profil {{ $user->foto_profil ? '(Opsional)' : '(Wajib Diunggah)' }}</label>
  <div class="flex items-center gap-4">
  <div class="w-16 h-16 rounded-full overflow-hidden border-4 border-slate-100 shadow-md flex-shrink-0 bg-slate-200 flex items-center justify-center">
  @if($user->foto_profil)
@@ -35,8 +44,12 @@
  @endif
  </div>
  <div>
- <input type="file" name="foto_profil" accept="image/*" class="block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 bg-white border border-slate-200 rounded-xl focus:outline-none transition-colors shadow-sm" required>
- <p class="text-[10px] text-rose-500 mt-1 font-bold italic">* Upload poto profil dengan jelas dan bersifat wajib.</p>
+ <input type="file" name="foto_profil" accept="image/*" class="block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 bg-white border border-slate-200 rounded-xl focus:outline-none transition-colors shadow-sm" {{ $user->foto_profil ? '' : 'required' }}>
+ @if($user->foto_profil)
+ <p class="text-[10px] text-slate-500 mt-1 font-medium italic">* Kosongkan jika tidak ingin mengganti foto profil (maks. 2MB).</p>
+ @else
+ <p class="text-[10px] text-rose-500 mt-1 font-bold italic">* Upload foto profil dengan jelas dan bersifat wajib (maks. 2MB).</p>
+ @endif
  </div>
  </div>
  </div>
